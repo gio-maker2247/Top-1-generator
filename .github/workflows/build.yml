@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [Android64, Win64]
+        target: [Android64]
     steps:
       - uses: actions/checkout@v4
       - name: Build mod
