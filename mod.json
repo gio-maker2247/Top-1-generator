@@ -1,0 +1,14 @@
+{
+  "geode": "v5.0.0",
+  "gd": {
+    "android": "2.208",
+    "win": "2.208"
+  },
+  "id": "gio-maker2247.top-1-generator",
+  "name": "Top 1 Generator",
+  "version": "v0.1.0",
+  "developer": "gio-maker2247",
+  "description": "Generates an extremely difficult, music-length Geometry Dash layout directly in the editor.",
+  "tags": ["editor", "offline"],
+  "repository": "https://github.com/gio-maker2247/Top-1-generator"
+}
