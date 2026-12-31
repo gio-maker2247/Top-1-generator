@@ -30,7 +30,6 @@ struct Plan {
     float startTime = 0.f;
     int totalBeats = 420;
     bool append = false;
-    bool durationFound = false;
 };
 
 float readSongDuration(LevelEditorLayer* editor) {
@@ -75,7 +74,6 @@ Plan makePlan(LevelEditorLayer* editor) {
                 if (bpm > 0) p.bpm = static_cast<float>(bpm);
             }
             p.duration = readSongDuration(editor);
-            p.durationFound = p.duration != kFallbackDuration;
         }
     }
 
@@ -86,8 +84,11 @@ Plan makePlan(LevelEditorLayer* editor) {
         p.startTime = std::max(0.f, editor->timeForPos({editor->getLastObjectX(), 90.f}, 0, 0, false, 0));
     }
 
+    // When extending an existing level, generate only the remaining song
+    // section instead of adding another full track after the existing layout.
+    if (p.append) p.duration = std::max(1.f, p.duration - p.startTime);
     p.totalBeats = std::clamp(
-        static_cast<int>(std::ceil(p.duration * p.bpm / 60.f)), 64, 2400
+        static_cast<int>(std::ceil(p.duration * p.bpm / 60.f)), 1, 2400
     );
     return p;
 }
