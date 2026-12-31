@@ -37,7 +37,7 @@ float readSongDuration(LevelEditorLayer* editor) {
         return kFallbackDuration;
 
     auto level = editor->m_levelSettings->m_level;
-    gd::string path;
+    std::string path;
     int songID = level->m_songID;
 
     // Custom/Newgrounds songs use the path registered by Geometry Dash.
