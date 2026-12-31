@@ -1,19 +1,22 @@
 # Top 1 Generator
 
-A Geode mod prototype for Geometry Dash. The first milestone adds a dedicated **Create a Top 1** button to the editor and generates a deterministic, high-difficulty vanilla-object layout.
+Geode editor mod prototype for Geometry Dash.
 
-## Current prototype scope
+## Included in this build
 
-- Editor-only button with a dedicated menu node ID.
-- No decoration system.
-- Uses original Geometry Dash object IDs only.
-- Deterministic pattern grammar with a difficulty ramp.
-- Android 64-bit build target for modern Android tablets.
+- An editor button named **Create a Top 1**, placed in the upper-right safe margin.
+- A generation overlay with a live progress bar and percentage.
+- Generation is performed in small batches across frames to avoid freezing the editor in one long synchronous loop.
+- The generator uses the selected song's BPM when Geometry Dash exposes it.
+- If the level already contains objects, generation continues after the current last object; otherwise it starts a new layout after the spawn.
+- The first gameplay pass uses vanilla Geometry Dash blocks and spikes. Decoration is intentionally out of scope.
 
-## Important status
+## Current limitations (important)
 
-This is an early prototype, not a verified Demonlist Top 1 generator. The current generator uses a fixed-length pattern pass; it does **not yet** read the selected song's duration or perform beat/onset analysis. Those are the next engineering milestones. A level can only be called genuinely music-synchronized after its object timings have been derived from the song's actual audio data and playtested.
+The editor bindings expose BPM and song offset, but do not expose a portable audio-duration value for every custom song. This version therefore uses a documented 180-second fallback when calculating its generation length. It is **not yet exact full-song duration synchronization**. The beat placement uses the editor's time-to-position mapping where available, with a BPM-based horizontal fallback.
+
+This is an early gameplay generator prototype. It does not claim that generated layouts are verified Top 1 difficulty or guaranteed human-playable. The patterns and difficulty ramp need in-game testing and further development. No build should be described as a finished Top 1 generator until song duration, gameplay transitions, and playability have been validated.
 
 ## Build
 
-The GitHub Actions workflow builds the Android64 package and uploads the `.geode` file as an artifact. Open the Actions run, then download the artifact from its Artifacts section.
+GitHub Actions builds Geode packages for Android64 and Win64 and uploads successful packages as workflow artifacts.
