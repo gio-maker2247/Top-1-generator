@@ -6,9 +6,9 @@
   },
   "id": "gio-maker2247.top-1-generator",
   "name": "Top 1 Generator",
-  "version": "v0.2.0",
+  "version": "v0.3.0",
   "developer": "gio-maker2247",
-  "description": "Progressive extreme-layout generation in the Geometry Dash editor using song BPM and structured gameplay patterns.",
+  "description": "Generates a full-song extreme Geometry Dash layout using the selected track duration, BPM and editor time mapping.",
   "tags": ["editor", "offline"],
   "repository": "https://github.com/gio-maker2247/Top-1-generator"
 }
